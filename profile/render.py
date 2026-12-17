@@ -13,9 +13,10 @@ ICONS = json.loads((PROFILE / "icons.json").read_text(encoding="utf-8"))
 STATIC = os.getenv("STATIC", "0") == "1"
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 USERNAME = os.getenv("GITHUB_USERNAME", DATA.get("username", ""))
-BG, BORDER, FG, MUTED = "#0F1012", "#26292E", "#F3EEE6", "#A29C94"
-TANGERINE, BUTTER, SAGE, BLUSH = "#FF8A3D", "#FFD45C", "#8FD694", "#FF9EB1"
-HEAT = ["#1C1E22", "#2E4429", "#4C7A38", "#8FD694", "#FFD45C", "#FF8A3D"]
+BG, BORDER, FG, MUTED = "#0D1520", "#29384A", "#E8EDF4", "#98A8BA"
+PANEL, PANEL_HI = "#121E2C", "#18283A"
+TANGERINE, BUTTER, SAGE, BLUSH = "#79A9F5", "#E6C679", "#70C6A7", "#E49A8D"
+HEAT = ["#17212D", "#203D48", "#2C655C", "#4B9B82", "#D9BD78", "#E49A8D"]
 OUT: dict[str, str] = {}
 METRICS = {"commits": 0, "prs": 0, "issues": 0, "stars": 0, "followers": 0, "repos": 0,
            "contributed": 0, "contributions": 0, "calendar": [], "languages": {}, "account_years": 0,
@@ -112,7 +113,7 @@ def svg(name, w, h, body, title="GitHub profile card"):
       .muted{{fill:var(--muted)}} .card{{fill:var(--bg);stroke:var(--border);stroke-width:1.5}}
       @keyframes float{{50%{{transform:translateY(-7px)}}}} @keyframes pulse{{50%{{opacity:.45}}}}
       @keyframes rise{{from{{transform:scaleY(.03);transform-origin:bottom}}to{{transform:scaleY(1);transform-origin:bottom}}}}
-      @keyframes glow{{50%{{filter:drop-shadow(0 0 8px #FF8A3D)}}}} @keyframes orbit{{to{{transform:rotate(360deg)}}}}
+      @keyframes glow{{50%{{filter:drop-shadow(0 0 8px {TANGERINE})}}}} @keyframes orbit{{to{{transform:rotate(360deg)}}}}
       @keyframes type{{0%,15%{{width:0}}45%,70%{{width:100%}}100%{{width:0}}}} @keyframes blink{{50%{{opacity:0}}}}
       @keyframes bob{{50%{{transform:translateY(-4px)}}}} @keyframes sweep{{to{{transform:translateX(1500px)}}}}
       @keyframes turn{{to{{transform:rotateY(360deg)}}}} @keyframes assemble{{0%,100%{{opacity:.2;transform:translate(0,0)}}35%,70%{{opacity:1;transform:translate(0,0)}}}}
@@ -126,7 +127,7 @@ def svg(name, w, h, body, title="GitHub profile card"):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)}">{css}<title>{esc(title)}</title><defs>
       <linearGradient id="ring"><stop stop-color="{TANGERINE}"/><stop offset=".5" stop-color="{BUTTER}"/><stop offset="1" stop-color="{SAGE}"/></linearGradient>
       <radialGradient id="ball"><stop stop-color="#fff"/><stop offset=".68" stop-color="#D7D0C5"/><stop offset=".91" stop-color="#B7AD9E"/><stop offset="1" stop-color="#81796E"/></radialGradient>
-      <linearGradient id="gold"><stop stop-color="#9F6830"/><stop offset=".3" stop-color="#FFD45C"/><stop offset=".55" stop-color="#FFF0B0"/><stop offset=".8" stop-color="#D89A3B"/><stop offset="1" stop-color="#77491F"/></linearGradient>
+      <linearGradient id="gold"><stop stop-color="#876B36"/><stop offset=".3" stop-color="#E6C679"/><stop offset=".55" stop-color="#FFF2C7"/><stop offset=".8" stop-color="#C9A552"/><stop offset="1" stop-color="#68512B"/></linearGradient>
       <linearGradient id="shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
       <clipPath id="round"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="18"/></clipPath>
       </defs><rect class="card" x=".75" y=".75" width="{w-1.5}" height="{h-1.5}" rx="18"/><g clip-path="url(#round)">{body}</g></svg>'''
@@ -148,7 +149,7 @@ def avatar(x,y,r=44):
 
 def make_header():
     b = '<defs><clipPath id="avatarclip"><circle cx="164" cy="179" r="76"/></clipPath></defs>'
-    b += '<circle cx="164" cy="179" r="96" fill="none" stroke="#3B3027" stroke-dasharray="2 5"/>'
+    b += f'<circle cx="164" cy="179" r="96" fill="none" stroke="{BORDER}" stroke-dasharray="2 5"/>'
     cal=METRICS["calendar"] or [{"date":str(date.today()-timedelta(days=i)),"contributionCount":random.Random(i).randint(0,14)} for i in range(364,-1,-1)]
     for i in range(52):
         a=(i/52*math.tau)-math.pi/2; n=sum(d.get("contributionCount",0) for d in cal[i*7:(i+1)*7]); level=min(5,int(n/6))
@@ -181,7 +182,7 @@ def make_about():
     y=205
     for i,(q,a) in enumerate(prompts):
         b+=f'<g class="bubble" style="animation-delay:{i*.18}s">{label(40,y,q,16,FG,500)}<rect x="40" y="{y+12}" width="12" height="22" rx="6" fill="{BORDER}"/>{label(54,y+29,"···",12,MUTED,400,"mono")}</g>'
-        b+=f'<g class="bubble" style="animation-delay:{i*.18+.35}s"><rect x="620" y="{y-20}" width="620" height="52" rx="17" fill="{TANGERINE}"/><text x="650" y="{y+12}" font-size="16" fill="{BG}">{esc(a)}</text></g>'
+        b+=f'<g class="bubble" style="animation-delay:{i*.18+.35}s"><rect x="620" y="{y-20}" width="620" height="52" rx="17" fill="{PANEL_HI}" stroke="{BORDER}"/><rect x="620" y="{y-20}" width="4" height="52" rx="2" fill="{TANGERINE}"/><text x="650" y="{y+12}" font-size="16" fill="{FG}">{esc(a)}</text></g>'
         y+=67
     write("02-about.svg",1280,500,b,"About me")
 
@@ -194,7 +195,7 @@ def make_stack():
         b+=f'<ellipse cx="640" cy="{cy+6}" rx="550" ry="26" fill="none" stroke="{color}" stroke-opacity=".4" stroke-dasharray="4 7" transform="rotate(-5 640 {cy})"/>'
         for j,s in enumerate(tools[row*12:(row+1)*12]):
             x=90+j*100; y=cy+math.sin(j*math.pi/5)*19; scale=1+(.18 if j%4==0 else 0); key=re.sub(r'[^a-z]','',s.lower()); key=key if key in ICONS else "github"
-            b+=f'<g class="float" style="animation-delay:{j*.09}s"><circle cx="{x}" cy="{y}" r="27" fill="url(#ball)" stroke="#F3EEE6" stroke-opacity=".4"/><ellipse cx="{x-8}" cy="{y-12}" rx="7" ry="4" fill="white" opacity=".65"/>{icon(key,x-12,y-12,24)}{label(x,y+45,s,11,FG,500,"mono")}</g>'
+            b+=f'<g class="float" style="animation-delay:{j*.09}s"><circle cx="{x}" cy="{y}" r="27" fill="url(#ball)" stroke="{FG}" stroke-opacity=".4"/><ellipse cx="{x-8}" cy="{y-12}" rx="7" ry="4" fill="white" opacity=".65"/>{icon(key,x-12,y-12,24)}{label(x,y+45,s,11,FG,500,"mono")}</g>'
     write("03-tech-stack.svg",1280,500,b,"Tech stack")
 
 def make_stats():
@@ -236,7 +237,7 @@ def make_streak():
     total,cur,longest=streak_info(); b=head("Consistency, over time","05 / SHOWING UP")
     cards=[("TOTAL CONTRIBUTIONS",total,TANGERINE,"Last 12 months"),("CURRENT STREAK",cur,BUTTER,"Active days in a row"),("LONGEST STREAK",longest,SAGE,"Personal best")]
     for i,(title,val,c,sub) in enumerate(cards):
-        x=45+i*410;b+=f'<rect x="{x}" y="145" width="370" height="225" rx="18" fill="#15171A" stroke="{BORDER}"/>'+label(x+24,185,title,11,MUTED,400,"mono")+label(x+24,260,safe_num(val),51,c,800)+label(x+24,300,sub,14,MUTED)
+        x=45+i*410;b+=f'<rect x="{x}" y="145" width="370" height="225" rx="18" fill="{PANEL}" stroke="{BORDER}"/>'+label(x+24,185,title,11,MUTED,400,"mono")+label(x+24,260,safe_num(val),51,c,800)+label(x+24,300,sub,14,MUTED)
         if i==1:b+=f'<circle cx="{x+316}" cy="245" r="42" fill="none" stroke="{BORDER}" stroke-width="8"/><circle cx="{x+316}" cy="245" r="42" fill="none" stroke="{c}" stroke-width="8" stroke-dasharray="{min(264,cur*8)} 264" transform="rotate(-90 {x+316} 245)"/><text x="{x+316}" y="252" text-anchor="middle" font-size="27">🔥</text>'
         else:b+=f'<path d="M{x+280} 300 Q{x+316} 240 {x+352} 300" fill="none" stroke="{c}" stroke-width="3"/>'
         b+=label(x+24,340,(date.today()-timedelta(days=364)).isoformat()+"  →  "+date.today().isoformat(),10,MUTED,400,"mono")
@@ -256,7 +257,7 @@ def make_tetris():
     for x,m in months:b+=label(x,153,m,10,MUTED,400,"mono")
     for i,n in enumerate(daynames):b+=label(40,197+i*46,n,10,MUTED,400,"mono")
     # overhead crane with a trolley, cable, and claw aligned to a column
-    b+='<path d="M76 137 H1200" stroke="#51442C" stroke-width="4"/><g class="float"><rect x="440" y="124" width="58" height="20" rx="5" fill="#E4B636"/><path d="M469 144v25m-10 0h20l-5 8h-10z" fill="none" stroke="#E4B636" stroke-width="3"/><rect x="460" y="160" width="18" height="18" rx="4" fill="#FFD45C"/></g>'
+    b+=f'<path d="M76 137 H1200" stroke="{BORDER}" stroke-width="4"/><g class="float"><rect x="440" y="124" width="58" height="20" rx="5" fill="{BUTTER}"/><path d="M469 144v25m-10 0h20l-5 8h-10z" fill="none" stroke="{BUTTER}" stroke-width="3"/><rect x="460" y="160" width="18" height="18" rx="4" fill="{BUTTER}"/></g>'
     b+=label(90,367,"LESS",10,MUTED,400,"mono")
     for i,c in enumerate(HEAT):b+=f'<rect x="{145+i*23}" y="353" width="18" height="15" rx="3" fill="{c}"/>'
     b+=label(290,367,"MORE",10,MUTED,400,"mono")+label(965,367,"YEARLY CONTRIBUTIONS  ·  "+safe_num(METRICS["contributions"]),11,SAGE,400,"mono")
@@ -304,7 +305,7 @@ def make_achievements():
                 if match and match not in found: found.append(match)
         if found: achievements=found
     if not achievements:
-        b+=f'<rect x="40" y="135" width="1200" height="150" rx="18" fill="#15171A" stroke="{BORDER}"/>'+label(72,194,"No public achievement data available in this render.",20,FG,700)+label(72,228,"The scheduled GitHub refresh checks your achievements page and updates this card when it can.",13,MUTED,400,"mono")
+        b+=f'<rect x="40" y="135" width="1200" height="150" rx="18" fill="{PANEL}" stroke="{BORDER}"/>'+label(72,194,"No public achievement data available in this render.",20,FG,700)+label(72,228,"The scheduled GitHub refresh checks your achievements page and updates this card when it can.",13,MUTED,400,"mono")
         write("09-achievements.svg",1280,330,b,"GitHub achievements")
         return
     for i,(name,desc,c,glyph) in enumerate(achievements):
@@ -320,12 +321,12 @@ def make_coding():
     for i,(key,name,sub,num,c) in enumerate(items):
         connected = num is not None
         progress = min(240,max(6,(num or 0)/2000*240)) if connected else 0
-        x=38+i*310;b+=f'<rect x="{x}" y="130" width="286" height="240" rx="18" fill="{c}"/><text x="{x+266}" y="210" text-anchor="end" font-size="100" font-weight="800" fill="#151515" opacity=".13">{name[:1]}</text>'
-        b+=icon(key,x+22,152,28,"#24221E")+f'<text x="{x+60}" y="174" font-size="18" fill="#201D19" font-weight="700">{esc(name)}</text>'
+        x=38+i*310;b+=f'<rect x="{x}" y="130" width="286" height="240" rx="18" fill="{PANEL}" stroke="{BORDER}"/><rect x="{x}" y="130" width="286" height="4" rx="2" fill="{c}"/><text x="{x+266}" y="210" text-anchor="end" font-size="100" font-weight="800" fill="{c}" opacity=".10">{name[:1]}</text>'
+        b+=icon(key,x+22,152,28,c)+f'<text x="{x+60}" y="174" font-size="18" fill="{FG}" font-weight="700">{esc(name)}</text>'
         shown=safe_num(num) if connected else "—"
         caption=sub if connected else "Connect your profile"
-        b+=f'<text x="{x+22}" y="255" font-size="48" fill="#201D19" font-weight="800">{shown}</text>'+f'<text x="{x+22}" y="280" font-size="12" fill="#39332B" class="mono">{esc(caption)}</text>'
-        b+=f'<rect x="{x+22}" y="324" width="240" height="5" rx="3" fill="#222" opacity=".2"/><rect x="{x+22}" y="324" width="{progress}" height="5" rx="3" fill="#28241F" opacity=".76"/><path d="M{x-15} 110l50 260h32l-50-260z" fill="url(#shine)" opacity=".7"/>'
+        b+=f'<text x="{x+22}" y="255" font-size="48" fill="{c}" font-weight="800">{shown}</text>'+f'<text x="{x+22}" y="280" font-size="12" fill="{MUTED}" class="mono">{esc(caption)}</text>'
+        b+=f'<rect x="{x+22}" y="324" width="240" height="5" rx="3" fill="{BORDER}"/><rect x="{x+22}" y="324" width="{progress}" height="5" rx="3" fill="{c}"/><path d="M{x-15} 110l50 260h32l-50-260z" fill="url(#shine)" opacity=".35"/>'
     write("10-coding-platforms.svg",1280,410,b,"Competitive programming")
 
 def make_projects():
@@ -333,15 +334,15 @@ def make_projects():
     for i,p in enumerate(DATA.get("projects",[])[:4]):
         x=38+i*310;y=132; c=[TANGERINE,BLUSH,SAGE,BUTTER][i]
         url=p.get("url",DATA.get("links",{}).get("website",f"https://github.com/{USERNAME}")+"#work")
-        b+=f'<a href="{esc(url)}"><rect x="{x}" y="{y}" width="286" height="260" rx="18" fill="{c}"/><text x="{x+20}" y="{y+40}" font-size="19" font-weight="700" fill="#201D19">{esc(p["name"])}</text><rect x="{x+210}" y="{y+20}" width="58" height="22" rx="11" fill="#201D19" opacity=".14"/><text x="{x+239}" y="{y+35}" text-anchor="middle" font-size="10" class="mono" fill="#201D19">PUBLIC</text>'
+        b+=f'<a href="{esc(url)}"><rect x="{x}" y="{y}" width="286" height="260" rx="18" fill="{PANEL}" stroke="{BORDER}"/><rect x="{x}" y="{y}" width="4" height="260" rx="2" fill="{c}"/><text x="{x+20}" y="{y+40}" font-size="19" font-weight="700" fill="{FG}">{esc(p["name"])}</text><rect x="{x+210}" y="{y+20}" width="58" height="22" rx="11" fill="{PANEL_HI}" stroke="{BORDER}"/><text x="{x+239}" y="{y+35}" text-anchor="middle" font-size="10" class="mono" fill="{MUTED}">PUBLIC</text>'
         desc=p["description"]
         # Two balanced description lines with a fixed visual width.
         words=desc.split(); lines=[""]; 
         for word in words:
             if len(lines[-1])+len(word)>34: lines.append("")
             lines[-1]+=(" " if lines[-1] else "")+word
-        for j,line in enumerate(lines[:2]):b+=f'<text x="{x+20}" y="{y+100+j*19}" font-size="12" fill="#39332B">{esc(line)}</text>'
-        b+=f'<rect x="{x+20}" y="{y+207}" width="95" height="24" rx="12" fill="#201D19" opacity=".12"/><text x="{x+67}" y="{y+223}" text-anchor="middle" font-size="11" class="mono" fill="#201D19">● {esc(p["language"])}</text>'
+        for j,line in enumerate(lines[:2]):b+=f'<text x="{x+20}" y="{y+100+j*19}" font-size="12" fill="{MUTED}">{esc(line)}</text>'
+        b+=f'<rect x="{x+20}" y="{y+207}" width="95" height="24" rx="12" fill="{PANEL_HI}" stroke="{BORDER}"/><text x="{x+67}" y="{y+223}" text-anchor="middle" font-size="11" class="mono" fill="{FG}">● {esc(p["language"])}</text>'
         for k,key in enumerate(p.get("tech",[])[:4]):b+=icon(key,x+139+k*28,y+209,20)
         b+='</a>'
     write("10-projects.svg",1280,430,b,"Selected projects")
@@ -355,7 +356,7 @@ def make_links():
         if url: links.append(("github",title,url))
     step=176; start_x=(1280-len(links)*step+18)//2
     for i,(key,title,url) in enumerate(links):
-        x=start_x+i*step;b+=f'<a href="{esc(url)}"><rect x="{x}" y="120" width="170" height="82" rx="15" fill="#17191C" stroke="{BORDER}"/><path d="M{x+16} 199h138" stroke="{TANGERINE}" stroke-width="2" class="glow"/>'+icon(key,x+71,135,28)+f'<text x="{x+85}" y="185" text-anchor="middle" font-size="10" class="mono">{esc(title)}</text></a>'
+        x=start_x+i*step;b+=f'<a href="{esc(url)}"><rect x="{x}" y="120" width="170" height="82" rx="15" fill="{PANEL}" stroke="{BORDER}"/><path d="M{x+16} 199h138" stroke="{TANGERINE}" stroke-width="2" class="glow"/>'+icon(key,x+71,135,28)+f'<text x="{x+85}" y="185" text-anchor="middle" font-size="10" class="mono">{esc(title)}</text></a>'
     footer="Thanks for stopping by — let's build something that scales."
     b+=label(640,270,"$ "+footer,14,MUTED,400,"mono")
     write("11-links.svg",1280,320,b,"Links and contact")
