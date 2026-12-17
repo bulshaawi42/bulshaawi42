@@ -13,10 +13,10 @@ ICONS = json.loads((PROFILE / "icons.json").read_text(encoding="utf-8"))
 STATIC = os.getenv("STATIC", "0") == "1"
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 USERNAME = os.getenv("GITHUB_USERNAME", DATA.get("username", ""))
-BG, BORDER, FG, MUTED = "#0D1520", "#29384A", "#E8EDF4", "#98A8BA"
-PANEL, PANEL_HI = "#121E2C", "#18283A"
-TANGERINE, BUTTER, SAGE, BLUSH = "#79A9F5", "#E6C679", "#70C6A7", "#E49A8D"
-HEAT = ["#17212D", "#203D48", "#2C655C", "#4B9B82", "#D9BD78", "#E49A8D"]
+BG, BORDER, FG, MUTED = "#F5F3EE", "#E2DED4", "#192B3A", "#667789"
+PANEL, PANEL_HI = "#FFFFFF", "#EEF2F4"
+TANGERINE, BUTTER, SAGE, BLUSH = "#315E9E", "#B98B43", "#397E67", "#BD7166"
+HEAT = ["#EAE8E2", "#D6E5DE", "#AFD1C1", "#78AE91", "#478568", "#B98B43"]
 OUT: dict[str, str] = {}
 METRICS = {"commits": 0, "prs": 0, "issues": 0, "stars": 0, "followers": 0, "repos": 0,
            "contributed": 0, "contributions": 0, "calendar": [], "languages": {}, "account_years": 0,
@@ -113,7 +113,7 @@ def svg(name, w, h, body, title="GitHub profile card"):
       .muted{{fill:var(--muted)}} .card{{fill:var(--bg);stroke:var(--border);stroke-width:1.5}}
       @keyframes float{{50%{{transform:translateY(-7px)}}}} @keyframes pulse{{50%{{opacity:.45}}}}
       @keyframes rise{{from{{transform:scaleY(.03);transform-origin:bottom}}to{{transform:scaleY(1);transform-origin:bottom}}}}
-      @keyframes glow{{50%{{filter:drop-shadow(0 0 8px {TANGERINE})}}}} @keyframes orbit{{to{{transform:rotate(360deg)}}}}
+      @keyframes glow{{50%{{filter:drop-shadow(0 0 5px {TANGERINE})}}}} @keyframes orbit{{to{{transform:rotate(360deg)}}}}
       @keyframes type{{0%,15%{{width:0}}45%,70%{{width:100%}}100%{{width:0}}}} @keyframes blink{{50%{{opacity:0}}}}
       @keyframes bob{{50%{{transform:translateY(-4px)}}}} @keyframes sweep{{to{{transform:translateX(1500px)}}}}
       @keyframes turn{{to{{transform:rotateY(360deg)}}}} @keyframes assemble{{0%,100%{{opacity:.2;transform:translate(0,0)}}35%,70%{{opacity:1;transform:translate(0,0)}}}}
@@ -127,8 +127,8 @@ def svg(name, w, h, body, title="GitHub profile card"):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)}">{css}<title>{esc(title)}</title><defs>
       <linearGradient id="ring"><stop stop-color="{TANGERINE}"/><stop offset=".5" stop-color="{BUTTER}"/><stop offset="1" stop-color="{SAGE}"/></linearGradient>
       <radialGradient id="ball"><stop stop-color="#fff"/><stop offset=".68" stop-color="#D7D0C5"/><stop offset=".91" stop-color="#B7AD9E"/><stop offset="1" stop-color="#81796E"/></radialGradient>
-      <linearGradient id="gold"><stop stop-color="#876B36"/><stop offset=".3" stop-color="#E6C679"/><stop offset=".55" stop-color="#FFF2C7"/><stop offset=".8" stop-color="#C9A552"/><stop offset="1" stop-color="#68512B"/></linearGradient>
-      <linearGradient id="shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="gold"><stop stop-color="#80602F"/><stop offset=".3" stop-color="#C79C51"/><stop offset=".55" stop-color="#F4E2B7"/><stop offset=".8" stop-color="#B98B43"/><stop offset="1" stop-color="#604824"/></linearGradient>
+      <linearGradient id="shine"><stop stop-color="#315E9E" stop-opacity="0"/><stop offset=".5" stop-color="#315E9E" stop-opacity=".10"/><stop offset="1" stop-color="#315E9E" stop-opacity="0"/></linearGradient>
       <clipPath id="round"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="18"/></clipPath>
       </defs><rect class="card" x=".75" y=".75" width="{w-1.5}" height="{h-1.5}" rx="18"/><g clip-path="url(#round)">{body}</g></svg>'''
 
@@ -139,13 +139,13 @@ def icon(name,x,y,size=22,color=None):
     it=ICONS.get(name.lower(),ICONS["github"]); col=color or it["color"]
     return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 24 24"><path fill="{col}" d="{it["path"]}"/></svg>'
 def head(title,kicker="PROFILE / FIELD NOTES",w=1280):
-    return label(34,38,kicker,11,SAGE,400,"mono")+label(34,78,title,34,FG,800)
+    return label(34,38,kicker,11,SAGE,400,"mono")+label(34,78,title,34,FG,800)+f'<path d="M34 101 H{w-34}" stroke="{BORDER}"/><path d="M34 101 H76" stroke="{TANGERINE}" stroke-width="2"/>'
 def safe_num(n): return f"{int(n):,}"
 
 def avatar(x,y,r=44):
     if METRICS["avatar"]:
         return f'<circle cx="{x}" cy="{y}" r="{r+6}" fill="none" stroke="url(#ring)" stroke-width="3"/><image href="{esc(METRICS["avatar"])}" x="{x-r}" y="{y-r}" width="{2*r}" height="{2*r}" clip-path="url(#avatarclip)" preserveAspectRatio="xMidYMid slice"/><circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="{BORDER}"/>'
-    return f'<circle cx="{x}" cy="{y}" r="{r+6}" fill="none" stroke="url(#ring)" stroke-width="3"/><circle cx="{x}" cy="{y}" r="{r}" fill="#30332f"/><text x="{x}" y="{y+10}" font-size="30" text-anchor="middle" fill="{SAGE}">{esc((DATA.get("name") or "U")[:1])}</text>'
+    return f'<circle cx="{x}" cy="{y}" r="{r+6}" fill="none" stroke="url(#ring)" stroke-width="3"/><circle cx="{x}" cy="{y}" r="{r}" fill="{PANEL_HI}"/><text x="{x}" y="{y+10}" font-size="30" text-anchor="middle" fill="{SAGE}">{esc((DATA.get("name") or "U")[:1])}</text>'
 
 def make_header():
     b = '<defs><clipPath id="avatarclip"><circle cx="164" cy="179" r="76"/></clipPath></defs>'
@@ -158,7 +158,7 @@ def make_header():
     b += '<g class="orbit" style="transform-origin:164px 179px">'
     for i,s in enumerate(["python","typescript","javascript","react","nodejs","docker","postgresql","github"]):
         a=i*math.tau/8; x,y=164+math.cos(a)*132,179+math.sin(a)*132; b+=icon(s,x-10,y-10,18)
-    b += '</g>'+avatar(164,179,76)+f'<circle cx="220" cy="234" r="10" fill="#1C1E22" stroke="{SAGE}"/><circle cx="220" cy="234" r="4" fill="{SAGE}" class="pulse"/>'
+    b += '</g>'+avatar(164,179,76)+f'<circle cx="220" cy="234" r="10" fill="{PANEL}" stroke="{SAGE}"/><circle cx="220" cy="234" r="4" fill="{SAGE}" class="pulse"/>'
     b += label(340,57,"~/github $ whoami",15,SAGE,400,"mono")+label(340,141,METRICS["name"],70,FG,800)
     role_line=" · ".join(DATA.get("roles",[DATA.get("role","Front-end Developer")])[:2])
     b+=f'<text x="343" y="183" class="mono" font-size="18" fill="{TANGERINE}">{esc(role_line)}<tspan fill="{TANGERINE}" class="pulse"> ▌</tspan></text>'
@@ -170,7 +170,7 @@ def make_header():
     for i,(v,k,c) in enumerate([(METRICS["followers"],"FOLLOWERS",TANGERINE),(METRICS["stars"],"STARS",BUTTER),(METRICS["repos"],"REPOS",SAGE),(METRICS["contributions"],"YEAR CONTRIBUTIONS",BLUSH)]):
         x=340+i*205;b+=label(x,370,safe_num(v),26,c,800)+label(x,393,k,10,MUTED,400,"mono")
     b+=label(340,429,"PROFILE · @"+USERNAME,11,MUTED,400,"mono")
-    b+=f'<a href="https://github.com/{esc(USERNAME)}"><rect x="340" y="447" width="260" height="34" rx="8" fill="#211912" stroke="#50331F"/><text x="354" y="469" class="mono" font-size="13" fill="{TANGERINE}">↗  github.com/{esc(USERNAME)}</text></a>'
+    b+=f'<a href="https://github.com/{esc(USERNAME)}"><rect x="340" y="447" width="260" height="34" rx="8" fill="{PANEL_HI}" stroke="{BORDER}"/><text x="354" y="469" class="mono" font-size="13" fill="{TANGERINE}">↗  github.com/{esc(USERNAME)}</text></a>'
     # photo-tile mosaic cue and scan line, all within sandbox-safe SVG/CSS.
     b+='<circle cx="164" cy="179" r="71" fill="none" stroke="url(#shine)" stroke-width="18" opacity=".2" class="glow"/>'
     write("01-header.svg",1280,510,b,"Profile header")
@@ -187,15 +187,18 @@ def make_about():
     write("02-about.svg",1280,500,b,"About me")
 
 def make_stack():
-    b=head("Tools I reach for","03 / THE TOOLBOX")
-    tools=(DATA.get("skills",[]) or [])[:36]; defaults=["Python","TypeScript","JavaScript","React","Node.js","Docker","PostgreSQL","Git","GitHub","Linux","Figma","HTML","CSS","Tailwind","FastAPI","SQLite","Vite","Next.js"]
-    tools=(tools+defaults)[:36]; cols=[TANGERINE,SAGE,BUTTER]; names=["LANGUAGES & DATA","FRAMEWORKS & UI","TOOLS & WORKFLOW"]
-    for row in range(3):
-        cy=174+row*118; color=cols[row]; b+=label(40,cy-28,names[row],11,color,400,"mono")
-        b+=f'<ellipse cx="640" cy="{cy+6}" rx="550" ry="26" fill="none" stroke="{color}" stroke-opacity=".4" stroke-dasharray="4 7" transform="rotate(-5 640 {cy})"/>'
-        for j,s in enumerate(tools[row*12:(row+1)*12]):
-            x=90+j*100; y=cy+math.sin(j*math.pi/5)*19; scale=1+(.18 if j%4==0 else 0); key=re.sub(r'[^a-z]','',s.lower()); key=key if key in ICONS else "github"
-            b+=f'<g class="float" style="animation-delay:{j*.09}s"><circle cx="{x}" cy="{y}" r="27" fill="url(#ball)" stroke="{FG}" stroke-opacity=".4"/><ellipse cx="{x-8}" cy="{y-12}" rx="7" ry="4" fill="white" opacity=".65"/>{icon(key,x-12,y-12,24)}{label(x,y+45,s,11,FG,500,"mono")}</g>'
+    b=head("A focused toolkit","03 / FRONT-END FOUNDATIONS")
+    skills=DATA.get("skills",[])[:4]
+    details={"HTML":"Structure & semantics","CSS":"Responsive visual systems","JavaScript":"Interactive experiences","GitHub Pages":"Simple, reliable publishing"}
+    accents=[TANGERINE,SAGE,BUTTER,BLUSH]
+    for i,name in enumerate(skills):
+        x=42+i*304; y=139; color=accents[i%len(accents)]
+        key=re.sub(r'[^a-z]','',name.lower()); key=key if key in ICONS else "github"
+        b+=f'<g class="float" style="animation-delay:{i*.12}s"><rect x="{x}" y="{y}" width="276" height="238" rx="18" fill="{PANEL}" stroke="{BORDER}"/><rect x="{x+1}" y="{y+1}" width="274" height="4" rx="2" fill="{color}"/>'
+        b+=label(x+22,y+34,f"0{i+1}  /  CORE SKILL",10,MUTED,400,"mono")
+        b+=f'<circle cx="{x+52}" cy="{y+102}" r="29" fill="{BG}" stroke="{BORDER}"/>{icon(key,x+40,y+90,24)}'
+        b+=label(x+22,y+164,name,22,FG,700)+label(x+22,y+194,details.get(name,"Front-end development"),12,MUTED,400,"mono")
+        b+=f'<path d="M{x+22} {y+214} H{x+254}" stroke="{BORDER}"/><circle cx="{x+254}" cy="{y+214}" r="3" fill="{color}"/></g>'
     write("03-tech-stack.svg",1280,500,b,"Tech stack")
 
 def make_stats():
@@ -283,9 +286,11 @@ def make_trophies():
     b=head("Trophy cabinet","08 / EARNED OVER TIME")
     metrics=[("COMMITS",METRICS["commits"],500),("STARS",METRICS["stars"],250),("PULL REQUESTS",METRICS["prs"],100),("REPOSITORIES",METRICS["repos"],30),("FOLLOWERS",METRICS["followers"],250),("ISSUES",METRICS["issues"],80),("YEARS",METRICS["account_years"],5)]
     for i,(name,val,threshold) in enumerate(metrics):
-        x=95+i*177; tier=2 if val>=threshold else (1 if val>=threshold*.4 else 0); metal=["#A97650","#C4C9CA","url(#gold)"][tier]; rank=["BRONZE","SILVER","GOLD"][tier]
-        b+=f'<ellipse cx="{x}" cy="326" rx="54" ry="11" fill="#070809" opacity=".7"/><path d="M{x-40} 300h80l-10 22h-60z" fill="{metal}" stroke="#FFF" stroke-opacity=".18"/><path d="M{x-30} 272h60v27h-60z" fill="#28231C" stroke="{metal}"/><path d="M{x-24} 206h48l-5 58h-38z" fill="{metal}" stroke="#FFF0B0" stroke-opacity=".7"/><path d="M{x-35} 210h18v27q-18-4-18-27zm52 0h18q0 23-18 27z" fill="none" stroke="{metal}" stroke-width="7"/><circle cx="{x}" cy="236" r="18" fill="#3B2A17" stroke="{metal}"/><text x="{x}" y="242" text-anchor="middle" font-size="16" fill="{BUTTER}">✦</text>'+label(x-49,354,name,9,MUTED,400,"mono")+label(x-27,382,rank,10,BUTTER,700,"mono")
-        b+=f'<rect x="{x-44}" y="390" width="88" height="5" rx="3" fill="{BORDER}"/><rect x="{x-44}" y="390" width="{88*min(1,val/threshold):.1f}" height="5" rx="3" fill="{TANGERINE}"/>'
+        x=40+i*172; tier=2 if val>=threshold else (1 if val>=threshold*.4 else 0); metal=["#A97650","#AEB9C2","url(#gold)"][tier]; rank=["BRONZE","SILVER","GOLD"][tier]
+        b+=f'<rect x="{x}" y="145" width="154" height="242" rx="16" fill="{PANEL}" stroke="{BORDER}"/><rect x="{x}" y="145" width="154" height="3" rx="2" fill="{metal}"/>'+label(x+16,177,name,9,MUTED,700,"mono")
+        b+=f'<circle cx="{x+77}" cy="228" r="39" fill="{metal}" stroke="{BORDER}" stroke-width="2"/><circle cx="{x+77}" cy="228" r="30" fill="{PANEL}" opacity=".9"/><text x="{x+77}" y="238" text-anchor="middle" font-size="24" fill="{metal}" font-weight="800">✦</text>'
+        b+=label(x+77,295,safe_num(val),25,FG,800)+label(x+77,319,rank,10,metal,700,"mono")
+        b+=f'<rect x="{x+16}" y="350" width="122" height="5" rx="3" fill="{BORDER}"/><rect x="{x+16}" y="350" width="{122*min(1,val/threshold):.1f}" height="5" rx="3" fill="{metal}"/>'
     write("08-trophies.svg",1280,430,b,"Trophy cabinet")
 
 def make_achievements():
