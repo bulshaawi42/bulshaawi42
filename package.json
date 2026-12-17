@@ -1,0 +1,28 @@
+{
+  "name": "bulshaawi42-profile-cards",
+  "version": "1.0.0",
+  "description": "Animated square-grid GitHub profile cards",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "preview": "node profile/preview-server.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bulshaawi42/bulshaawi42.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/bulshaawi42/bulshaawi42/issues"
+  },
+  "homepage": "https://github.com/bulshaawi42/bulshaawi42#readme",
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "sharp": "0.35.6",
+    "simple-icons": "16.41.0",
+    "subset-font": "2.10.0"
+  }
+}

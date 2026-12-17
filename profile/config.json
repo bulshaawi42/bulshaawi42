@@ -1,0 +1,69 @@
+{
+  "username": "bulshaawi42",
+  "headerName": "Mohamed",
+  "fullName": "Mohamed Yahye Eid",
+  "role": "Front-end developer building responsive digital systems",
+  "location": "",
+  "avatarUrl": "https://avatars.githubusercontent.com/u/144532429?v=4",
+  "avatarCrop": { "left": 0.53, "top": 0.02, "width": 0.35, "height": 0.35 },
+  "about": [
+    { "date": "TODAY", "message": "Building responsive digital systems for mobility, property, and everyday living." },
+    { "date": "THIS WEEK", "message": "Add what you are learning this week in profile/config.json." },
+    { "date": "SHIPPED", "message": "Published a responsive front-end portfolio on GitHub Pages." },
+    { "date": "SEP 2023", "message": "Joined GitHub and started sharing work in public." }
+  ],
+  "stack": [
+    { "name": "HTML", "icon": "html5" },
+    { "name": "CSS", "icon": "css3" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "GitHub Pages", "icon": "githubpages" }
+  ],
+  "projects": [
+    {
+      "name": "portfolio",
+      "url": "https://github.com/bulshaawi42/portfolio",
+      "description": "A responsive personal portfolio built with plain HTML, CSS, and JavaScript.",
+      "language": "CSS",
+      "tags": ["HTML", "CSS", "JavaScript"]
+    },
+    {
+      "name": "bulshaawi42.github.io",
+      "url": "https://github.com/bulshaawi42/bulshaawi42.github.io",
+      "description": "Mohamed Yahye Eid's front-end developer portfolio.",
+      "language": "CSS",
+      "tags": ["HTML", "CSS", "JavaScript"]
+    },
+    {
+      "name": "bulshaawi42",
+      "url": "https://github.com/bulshaawi42/bulshaawi42",
+      "description": "GitHub profile and personal introduction.",
+      "language": "Markdown",
+      "tags": ["GitHub", "SVG", "Node.js"]
+    },
+    {
+      "name": "Post",
+      "url": "https://github.com/bulshaawi42/Post",
+      "description": "A public repository from my pinned projects.",
+      "language": "Repository",
+      "tags": ["Public", "GitHub"]
+    }
+  ],
+  "links": {
+    "instagram": "",
+    "github": "https://github.com/bulshaawi42",
+    "linkedin": "",
+    "email": "mailto:maxamedyaxyeiid99@gmail.com"
+  },
+  "sampleMetrics": {
+    "commits": 42,
+    "pullRequests": 8,
+    "issues": 5,
+    "stars": 17,
+    "repos": 9,
+    "followers": 12,
+    "contributions": 186,
+    "languages": { "JavaScript": 46, "CSS": 29, "HTML": 19, "Other": 6 },
+    "contributionDays": 365,
+    "sample": true
+  }
+}
