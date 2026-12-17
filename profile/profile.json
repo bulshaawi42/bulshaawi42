@@ -1,12 +1,12 @@
 {
   "username": "bulshaawi42",
   "name": "Mohamed Yahye Eid",
-  "role": "Front-end Developer & Digital Product Designer",
-  "roles": ["Front-end Developer", "Digital Product Designer", "Responsive Web Builder", "Thoughtful Systems Designer"],
+  "role": "Front-end Developer",
+  "roles": ["Front-end Developer", "Responsive Web Developer"],
   "location": "",
   "college": "",
-  "learning": "Building useful, accessible digital experiences",
-  "skills": ["HTML", "CSS", "JavaScript", "Responsive Design", "Accessibility", "GitHub Pages", "Git", "UI Design"],
+  "learning": "Building clear, responsive experiences",
+  "skills": ["HTML", "CSS", "JavaScript", "GitHub Pages"],
   "projects": [
     {"name":"portfolio","description":"A responsive portfolio built with plain HTML, CSS, and JavaScript.","language":"CSS","tech":["html","css","javascript","github"],"url":"https://github.com/bulshaawi42/portfolio"},
     {"name":"bulshaawi42.github.io","description":"Mohamed Yahye Eid — front-end developer portfolio.","language":"CSS","tech":["html","css","javascript","github"],"url":"https://github.com/bulshaawi42/bulshaawi42.github.io"},
