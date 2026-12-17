@@ -57,7 +57,7 @@ def load_github():
                 lang[language] = lang.get(language, 0) + edge["size"]
         avatar_bytes=fetch(u["avatarUrl"])
         avatar_href="data:image/jpeg;base64,"+base64.b64encode(avatar_bytes).decode() if avatar_bytes else u["avatarUrl"]
-        METRICS.update(sample=False, name=u.get("name") or u["login"], location=u.get("location") or "Location not set",
+        METRICS.update(sample=False, name=u.get("name") or u["login"], location=u.get("location") or "",
           bio=u.get("bio") or "Building things one commit at a time", avatar=avatar_href, followers=u["followers"]["totalCount"],
           repos=u["repositories"]["totalCount"], stars=sum(r["stargazerCount"] for r in repos), contributed=cc["totalRepositoryContributions"],
           contributions=cc["contributionCalendar"]["totalContributions"], commits=cc["totalCommitContributions"], prs=cc["totalPullRequestContributions"],
@@ -159,8 +159,8 @@ def make_header():
         a=i*math.tau/8; x,y=164+math.cos(a)*132,179+math.sin(a)*132; b+=icon(s,x-10,y-10,18)
     b += '</g>'+avatar(164,179,76)+f'<circle cx="220" cy="234" r="10" fill="#1C1E22" stroke="{SAGE}"/><circle cx="220" cy="234" r="4" fill="{SAGE}" class="pulse"/>'
     b += label(340,57,"~/github $ whoami",15,SAGE,400,"mono")+label(340,141,METRICS["name"],70,FG,800)
-    roles=DATA.get("roles",[DATA.get("role","Developer")]*4)
-    b+=f'<text x="343" y="183" class="mono" font-size="18" fill="{TANGERINE}">{esc(" · ".join(roles[:4]))}<tspan fill="{TANGERINE}" class="pulse"> ▌</tspan></text>'
+    role_line=" · ".join(DATA.get("roles",[DATA.get("role","Front-end Developer")])[:2])
+    b+=f'<text x="343" y="183" class="mono" font-size="18" fill="{TANGERINE}">{esc(role_line)}<tspan fill="{TANGERINE}" class="pulse"> ▌</tspan></text>'
     detail_y=224
     if METRICS["location"]: b+=label(340,detail_y,"⌖  "+str(METRICS["location"]),15,MUTED,400,"mono"); detail_y+=28
     if DATA.get("college"): b+=label(340,detail_y,"▤  "+str(DATA["college"]),15,MUTED,400,"mono"); detail_y+=28
