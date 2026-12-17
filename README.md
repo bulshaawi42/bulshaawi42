@@ -1,54 +1,44 @@
 <p align="center">
-  <img src="./assets/profile-banner.svg" alt="Maxamed-Bulshaawi — front-end developer creating thoughtful digital experiences" width="100%" />
+  <img src="profile/cards/01-header.svg" width="100%" alt="GitHub profile header" />
 </p>
-
-<h1 align="center">Maxamed-Bulshaawi</h1>
-
-<p align="center">FRONT-END DEVELOPER &nbsp;·&nbsp; RESPONSIVE WEB &nbsp;·&nbsp; DIGITAL SYSTEMS</p>
 
 <p align="center">
-  <a href="https://bulshaawi42.github.io/portfolio/"><strong>VISIT MY PORTFOLIO ↗</strong></a>
-  &nbsp;&nbsp; · &nbsp;&nbsp;
-  <a href="mailto:maxamedyaxyeiid99@gmail.com"><strong>CONTACT ME ↗</strong></a>
+  <img src="profile/cards/02-about.svg" width="100%" alt="About me" />
 </p>
 
-<br />
+<p align="center">
+  <img src="profile/cards/03-tech-stack.svg" width="100%" alt="Tech stack" />
+</p>
 
-## Thoughtful design. Useful technology.
+<p align="center">
+  <img src="profile/cards/04a-github-stats.svg" width="49%" alt="GitHub stats" />
+  <img src="profile/cards/04b-languages.svg" width="49%" alt="Most used languages" />
+</p>
 
-I’m a front-end developer focused on building clear, responsive experiences. I enjoy bringing a considered visual style to useful systems and making complex tasks feel simple.
+<p align="center">
+  <img src="profile/cards/05-streak.svg" width="100%" alt="Contribution streak" />
+</p>
 
-## Areas I build for
+<p align="center">
+  <img src="profile/cards/06-contribution-tetris.svg" width="100%" alt="Contribution calendar" />
+</p>
 
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <strong>01 &nbsp; Mobility</strong><br /><br />
-      Transportation and journey-planning experiences that help people move with confidence.
-    </td>
-    <td width="33%" valign="top">
-      <strong>02 &nbsp; Property</strong><br /><br />
-      Real estate browsing and property information, organized to make decisions easier.
-    </td>
-    <td width="33%" valign="top">
-      <strong>03 &nbsp; Everyday living</strong><br /><br />
-      Apartment and resident-service experiences that bring daily tasks into one place.
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="profile/cards/07-activity.svg" width="100%" alt="Recent contribution activity" />
+</p>
 
-<p align="center"><a href="https://bulshaawi42.github.io/portfolio/#systems">Explore the systems showcase ↗</a></p>
+<p align="center">
+  <img src="profile/cards/08-trophies.svg" width="100%" alt="Trophy cabinet" />
+</p>
 
-## My toolkit
+<p align="center">
+  <img src="profile/cards/09-achievements.svg" width="100%" alt="GitHub achievements" />
+</p>
 
-`HTML` &nbsp; `CSS` &nbsp; `JavaScript` &nbsp; `GitHub Pages`
+<p align="center">
+  <img src="profile/cards/10-projects.svg" width="100%" alt="Selected projects" />
+</p>
 
-## Find me
-
-- **Portfolio:** [bulshaawi42.github.io/portfolio](https://bulshaawi42.github.io/portfolio/)
-- **Email:** [maxamedyaxyeiid99@gmail.com](mailto:maxamedyaxyeiid99@gmail.com)
-- **GitHub communities:** [SomDev-Team](https://github.com/SomDev-Team) · [PHP-Innovators](https://github.com/PHP-Innovators)
-
-<br />
-
-<p align="center"><sub>Designed with intention · Built for people</sub></p>
+<p align="center">
+  <img src="profile/cards/11-links.svg" width="100%" alt="Portfolio, GitHub, and contact links" />
+</p>
