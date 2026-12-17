@@ -136,7 +136,12 @@ def write(name,w,h,body,title=None): OUT[name] = svg(name,w,h,body,title or name
 def label(x,y,s,size=14,fill=None,weight=500,cls=""):
     return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" class="{cls}"'+(f' fill="{fill}"' if fill else '')+f'>{esc(s)}</text>'
 def icon(name,x,y,size=22,color=None):
-    it=ICONS.get(name.lower(),ICONS["github"]); col=color or it["color"]
+    key=name.lower(); col=color or ICONS.get(key,{}).get("color",FG)
+    if key=="website":
+        return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="{col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>'
+    if key=="email":
+        return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="{col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>'
+    it=ICONS.get(key,ICONS["github"])
     return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 24 24"><path fill="{col}" d="{it["path"]}"/></svg>'
 def head(title,kicker="PROFILE / FIELD NOTES",w=1280):
     return label(34,38,kicker,11,SAGE,400,"mono")+label(34,78,title,34,FG,800)+f'<path d="M34 101 H{w-34}" stroke="{BORDER}"/><path d="M34 101 H76" stroke="{TANGERINE}" stroke-width="2"/>'
