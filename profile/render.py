@@ -207,7 +207,7 @@ def make_stats():
     for i,(name,val,c) in enumerate(vals):
         y=145+i*57; height=21+15*math.log10(val+1); b+=label(36,y+6,name,12,MUTED,400,"mono")
         b+=f'<path d="M185 {y+10} l16 -10 v{height} h-16z" fill="{c}" opacity=".5"/><rect class="rise" x="201" y="{y-height+10}" width="{min(250,math.log10(val+1)*68):.1f}" height="{height}" rx="5" fill="{c}"/>{label(470,y+6,safe_num(val),14,FG,700,"mono")}'
-    b+='<circle cx="548" cy="183" r="38" fill="url(#gold)" stroke="#FFF0B0" stroke-width="2" class="glow"/><text x="548" y="194" text-anchor="middle" font-size="27" fill="#382716" font-weight="800">A</text>'
+    b+=f'<circle cx="548" cy="183" r="38" fill="url(#gold)" stroke="{BUTTER}" stroke-width="2" class="glow"/><text x="548" y="194" text-anchor="middle" font-size="27" fill="#382716" font-weight="800">A</text>'
     b+=label(510,245,"CURRENT RANK",10,MUTED,400,"mono")
     write("04a-github-stats.svg",630,420,b,"GitHub stats")
 
@@ -276,7 +276,7 @@ def make_activity():
     for (x,y),(nx,ny) in zip(points,points[1:]):
         mid=(x+nx)/2; b+=f'<path d="M{x} {y+22} L{nx} {ny+22} L{nx} {ny} L{x} {y}Z" fill="{TANGERINE}" opacity=".24"/><path d="M{x} {y} L{nx} {ny}" stroke="{BUTTER}" stroke-width="4"/>'
     b+=f'<path d="M100 345 L100 330 '+' '.join(f'L{x} {y}' for x,y in points)+f' L{points[-1][0]} 345Z" fill="url(#shine)" opacity=".4"/>'
-    peak=max(range(len(vals)),key=lambda i:vals[i]);x,y=points[peak];b+=f'<circle cx="{x}" cy="{y}" r="7" fill="{TANGERINE}" class="glow"/><rect x="{x-53}" y="{y-42}" width="116" height="27" rx="8" fill="#26221D" stroke="{TANGERINE}"/>'+label(x-43,y-24,f"PEAK · {vals[peak]}",11,BUTTER,400,"mono")
+    peak=max(range(len(vals)),key=lambda i:vals[i]);x,y=points[peak];b+=f'<circle cx="{x}" cy="{y}" r="7" fill="{TANGERINE}" class="glow"/><rect x="{x-53}" y="{y-42}" width="116" height="27" rx="8" fill="{PANEL}" stroke="{BORDER}"/>'+label(x-43,y-24,f"PEAK · {vals[peak]}",11,TANGERINE,600,"mono")
     b+=f'<circle r="5" fill="{FG}">'
     if not STATIC: b+='<animateMotion dur="12s" repeatCount="indefinite" path="M100 330 '+' '.join(f'L{x} {y}' for x,y in points)+'"/>'
     b+='</circle>'
@@ -315,7 +315,7 @@ def make_achievements():
         return
     for i,(name,desc,c,glyph) in enumerate(achievements):
         col=i%4; row=i//4; x=55+col*305;y=145+row*145
-        b+=f'<polygon points="{x+48},{y} {x+88},{y+23} {x+88},{y+69} {x+48},{y+92} {x+8},{y+69} {x+8},{y+23}" fill="#1A1C1F" stroke="{c}" stroke-width="2" class="float" style="animation-delay:{i*.15}s"/><text x="{x+48}" y="{y+59}" text-anchor="middle" font-size="35" fill="{c}">{glyph}</text>'+label(x+105,y+37,name,16,FG,700)+label(x+105,y+61,desc,11,MUTED,400,"mono")
+        b+=f'<polygon points="{x+48},{y} {x+88},{y+23} {x+88},{y+69} {x+48},{y+92} {x+8},{y+69} {x+8},{y+23}" fill="{PANEL_HI}" stroke="{c}" stroke-width="2" class="float" style="animation-delay:{i*.15}s"/><text x="{x+48}" y="{y+59}" text-anchor="middle" font-size="35" fill="{c}">{glyph}</text>'+label(x+105,y+37,name,16,FG,700)+label(x+105,y+61,desc,11,MUTED,400,"mono")
         b+=f'<rect x="{x+105}" y="{y+75}" width="40" height="19" rx="9" fill="{c}"/><text x="{x+125}" y="{y+89}" font-size="10" text-anchor="middle" fill="{BG}" class="mono">x2</text>'
     b+=label(55,430,"Achievements can be personalized after a public GitHub profile is configured.",11,MUTED,400,"mono")
     write("09-achievements.svg",1280,465,b,"GitHub achievements")
