@@ -315,15 +315,17 @@ def make_achievements():
     write("09-achievements.svg",1280,465,b,"GitHub achievements")
 
 def make_coding():
-    if all(DATA["coding"].get(k) is None for k in ("leetcode","codechef","geeksforgeeks","hackerrank")): return
     b=head("Competitive programming","10 / SOLVE · LEARN · REPEAT")
     items=[("leetcode","LeetCode","Solved problems",DATA["coding"].get("leetcode",0),TANGERINE),("codechef","CodeChef","Problems practiced",DATA["coding"].get("codechef",0),BLUSH),("geeksforgeeks","GeeksforGeeks","Problems solved",DATA["coding"].get("geeksforgeeks",0),SAGE),("hackerrank","HackerRank","Skills earned",DATA["coding"].get("hackerrank",0),BUTTER)]
     for i,(key,name,sub,num,c) in enumerate(items):
-        num=num or 0
+        connected = num is not None
+        progress = min(240,max(6,(num or 0)/2000*240)) if connected else 0
         x=38+i*310;b+=f'<rect x="{x}" y="130" width="286" height="240" rx="18" fill="{c}"/><text x="{x+266}" y="210" text-anchor="end" font-size="100" font-weight="800" fill="#151515" opacity=".13">{name[:1]}</text>'
         b+=icon(key,x+22,152,28,"#24221E")+f'<text x="{x+60}" y="174" font-size="18" fill="#201D19" font-weight="700">{esc(name)}</text>'
-        b+=f'<text x="{x+22}" y="255" font-size="48" fill="#201D19" font-weight="800">{safe_num(num)}</text>'+f'<text x="{x+22}" y="280" font-size="12" fill="#39332B" class="mono">{esc(sub)}</text>'
-        b+=f'<rect x="{x+22}" y="324" width="240" height="5" rx="3" fill="#222" opacity=".2"/><rect x="{x+22}" y="324" width="{min(240,max(6,num/2000*240))}" height="5" rx="3" fill="#28241F" opacity=".76"/><path d="M{x-15} 110l50 260h32l-50-260z" fill="url(#shine)" opacity=".7"/>'
+        shown=safe_num(num) if connected else "—"
+        caption=sub if connected else "Connect your profile"
+        b+=f'<text x="{x+22}" y="255" font-size="48" fill="#201D19" font-weight="800">{shown}</text>'+f'<text x="{x+22}" y="280" font-size="12" fill="#39332B" class="mono">{esc(caption)}</text>'
+        b+=f'<rect x="{x+22}" y="324" width="240" height="5" rx="3" fill="#222" opacity=".2"/><rect x="{x+22}" y="324" width="{progress}" height="5" rx="3" fill="#28241F" opacity=".76"/><path d="M{x-15} 110l50 260h32l-50-260z" fill="url(#shine)" opacity=".7"/>'
     write("10-coding-platforms.svg",1280,410,b,"Competitive programming")
 
 def make_projects():
