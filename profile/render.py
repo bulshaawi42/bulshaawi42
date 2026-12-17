@@ -13,10 +13,10 @@ ICONS = json.loads((PROFILE / "icons.json").read_text(encoding="utf-8"))
 STATIC = os.getenv("STATIC", "0") == "1"
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 USERNAME = os.getenv("GITHUB_USERNAME", DATA.get("username", ""))
-BG, BORDER, FG, MUTED = "#F5F3EE", "#E2DED4", "#192B3A", "#667789"
-PANEL, PANEL_HI = "#FFFFFF", "#EEF2F4"
-TANGERINE, BUTTER, SAGE, BLUSH = "#315E9E", "#B98B43", "#397E67", "#BD7166"
-HEAT = ["#EAE8E2", "#D6E5DE", "#AFD1C1", "#78AE91", "#478568", "#B98B43"]
+BG, BORDER, FG, MUTED = "#101512", "#323B34", "#F1EDE2", "#A7AAA0"
+PANEL, PANEL_HI = "#171E19", "#202A22"
+TANGERINE, BUTTER, SAGE, BLUSH = "#C5A66B", "#E7DDC7", "#92AA91", "#B98776"
+HEAT = ["#242B26", "#2E4034", "#415B46", "#66845F", "#A2A67A", "#C5A66B"]
 OUT: dict[str, str] = {}
 METRICS = {"commits": 0, "prs": 0, "issues": 0, "stars": 0, "followers": 0, "repos": 0,
            "contributed": 0, "contributions": 0, "calendar": [], "languages": {}, "account_years": 0,
@@ -128,7 +128,7 @@ def svg(name, w, h, body, title="GitHub profile card"):
       <linearGradient id="ring"><stop stop-color="{TANGERINE}"/><stop offset=".5" stop-color="{BUTTER}"/><stop offset="1" stop-color="{SAGE}"/></linearGradient>
       <radialGradient id="ball"><stop stop-color="#fff"/><stop offset=".68" stop-color="#D7D0C5"/><stop offset=".91" stop-color="#B7AD9E"/><stop offset="1" stop-color="#81796E"/></radialGradient>
       <linearGradient id="gold"><stop stop-color="#80602F"/><stop offset=".3" stop-color="#C79C51"/><stop offset=".55" stop-color="#F4E2B7"/><stop offset=".8" stop-color="#B98B43"/><stop offset="1" stop-color="#604824"/></linearGradient>
-      <linearGradient id="shine"><stop stop-color="#315E9E" stop-opacity="0"/><stop offset=".5" stop-color="#315E9E" stop-opacity=".10"/><stop offset="1" stop-color="#315E9E" stop-opacity="0"/></linearGradient>
+      <linearGradient id="shine"><stop stop-color="#E7DDC7" stop-opacity="0"/><stop offset=".5" stop-color="#E7DDC7" stop-opacity=".10"/><stop offset="1" stop-color="#E7DDC7" stop-opacity="0"/></linearGradient>
       <clipPath id="round"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="18"/></clipPath>
       </defs><rect class="card" x=".75" y=".75" width="{w-1.5}" height="{h-1.5}" rx="18"/><g clip-path="url(#round)">{body}</g></svg>'''
 
@@ -160,11 +160,8 @@ def make_header():
         a=(i/52*math.tau)-math.pi/2; n=sum(d.get("contributionCount",0) for d in cal[i*7:(i+1)*7]); level=min(5,int(n/6))
         x1,y1=164+math.cos(a)*101,179+math.sin(a)*101; x2,y2=164+math.cos(a)*111,179+math.sin(a)*111
         b+=f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{HEAT[level]}" stroke-width="3" stroke-linecap="round"/>'
-    b += '<g class="orbit" style="transform-origin:164px 179px">'
-    for i,s in enumerate(["python","typescript","javascript","react","nodejs","docker","postgresql","github"]):
-        a=i*math.tau/8; x,y=164+math.cos(a)*132,179+math.sin(a)*132; b+=icon(s,x-10,y-10,18)
-    b += '</g>'+avatar(164,179,76)+f'<circle cx="220" cy="234" r="10" fill="{PANEL}" stroke="{SAGE}"/><circle cx="220" cy="234" r="4" fill="{SAGE}" class="pulse"/>'
-    b += label(340,57,"~/github $ whoami",15,SAGE,400,"mono")+label(340,141,METRICS["name"],70,FG,800)
+    b += f'<circle cx="164" cy="179" r="126" fill="none" stroke="{BORDER}" stroke-dasharray="1 9"/>'+avatar(164,179,76)+f'<circle cx="220" cy="234" r="10" fill="{PANEL}" stroke="{SAGE}"/><circle cx="220" cy="234" r="4" fill="{SAGE}" class="pulse"/>'
+    b += f'<path d="M304 54V475" stroke="{BORDER}"/>'+label(340,57,"~/github $ whoami",15,SAGE,400,"mono")+label(340,141,METRICS["name"],70,FG,800)
     role_line=" · ".join(DATA.get("roles",[DATA.get("role","Front-end Developer")])[:2])
     b+=f'<text x="343" y="183" class="mono" font-size="18" fill="{TANGERINE}">{esc(role_line)}<tspan fill="{TANGERINE}" class="pulse"> ▌</tspan></text>'
     detail_y=224
